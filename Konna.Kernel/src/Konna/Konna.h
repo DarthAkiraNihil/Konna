@@ -14,10 +14,6 @@
  * limitations under the License.
  */
 
-//
-// Created by EgrZver on 22.09.2026.
-//
-
 #ifndef KONNA_KERNEL_KONNA_H
 #define KONNA_KERNEL_KONNA_H
 

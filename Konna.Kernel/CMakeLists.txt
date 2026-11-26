@@ -14,8 +14,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 file(
     GLOB_RECURSE
-    SOURCE_FILES CONFIGURE_DEPENDS
-    "${CMAKE_SOURCE_DIR}/src/*.cpp" "${CMAKE_SOURCE_DIR}/src/*.h"
+    KONNA_SOURCE_FILES CONFIGURE_DEPENDS
+    "${CMAKE_SOURCE_DIR}/src/Konna/*.cpp" "${CMAKE_SOURCE_DIR}/src/Konna/*.h"
 )
 
 file(
@@ -24,10 +24,20 @@ file(
     "${CMAKE_SOURCE_DIR}/extern/rpmalloc/rpmalloc/*.h" "${CMAKE_SOURCE_DIR}/extern/rpmalloc/rpmalloc/*.c"
 )
 
+file(
+    GLOB_RECURSE
+    KONNEX_SOURCE_FILES CONFIGURE_DEPENDS
+    "${CMAKE_SOURCE_DIR}/src/Konnex/*.cpp" "${CMAKE_SOURCE_DIR}/src/Konnex/*.h"
+)
 
 set(
-    SOURCES
-    ${SOURCE_FILES} ${RPMALLOC_FILES}
+    KONNA_SOURCES
+    ${KONNA_SOURCE_FILES} ${RPMALLOC_FILES}
+)
+
+set(
+    KONNEX_SOURCES
+    ${KONNEX_SOURCE_FILES}
 )
 
 # .NET Variables
@@ -38,12 +48,12 @@ set(DOTNET_VERSION_PARENT "10.0.12")
 
 add_library(
     Konna.Kernel.static STATIC
-    ${SOURCES}
+    ${KONNA_SOURCES}
 )
 
 add_library(
     Konna.Kernel.shared SHARED
-    ${SOURCES}
+    ${KONNA_SOURCES}
 )
 
 if(WIN32)
