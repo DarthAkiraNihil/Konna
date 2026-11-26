@@ -24,6 +24,8 @@ namespace Konna::Kernel {
     using kf32 = std::float_t;
     using kf64 = std::double_t;
 
+    using kcharptr = const char*;
+
     static_assert(sizeof(ki32) == 4, "ki32 must be 4 bytes!");
     static_assert(sizeof(kf32) == 4, "kf32 must be 4 bytes!");
 

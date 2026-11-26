@@ -44,6 +44,7 @@ add_library(
 add_library(
     Konna.Kernel.shared SHARED
     ${SOURCES}
+        src/Konna/type/KonnaComplexTypes.h
 )
 
 if(WIN32)

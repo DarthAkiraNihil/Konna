@@ -25,6 +25,10 @@ namespace Konna::Kernel::Memory::MemUtils {
         return (void*) ((reinterpret_cast<ksize>(ptr) + offset)); // NOLINT
     }
 
+    inline ksize megabytes(const ku32 mb) noexcept {
+        return mb * 1024 * 1024;
+    }
+
 }
 
 
