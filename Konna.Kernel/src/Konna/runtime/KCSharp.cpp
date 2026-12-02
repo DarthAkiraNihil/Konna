@@ -38,11 +38,12 @@ namespace Konna::Kernel::Runtime {
                     this->hostFxr = hostFxr;
                 }
 
-                bool load(const KString& configPath) {
+                bool load(const char_t* configPath) {
                     ki32 result;
                     #ifdef _WIN32
-                        const KWideString wideConfigPath(configPath.begin(), configPath.end());
-                        result = this->hostFxr.init(wideConfigPath.c_str(), nullptr, &this->hostFxrCtx);
+                        //const KWideString wideConfigPath(configPath.begin(), configPath.end());
+                        // result = this->hostFxr.init(wideConfigPath.c_str(), nullptr, &this->hostFxrCtx);
+                        result = this->hostFxr.init(configPath, nullptr, &this->hostFxrCtx);
                     #else
                         result = this->hostFxr.init(configPath.c_str(), nullptr, &this->hostFxrCtx);
                     #endif
@@ -101,7 +102,7 @@ namespace Konna::Kernel::Runtime {
         static KCSharp cSharp = []() {
             KCSharp cs;
 
-            cs.load = [](const KString& configPath) {
+            cs.load = [](const char_t* configPath) {
                 return cSharpInternal.load(configPath);
             };
             cs.close = []() {
@@ -122,6 +123,10 @@ namespace Konna::Kernel::Runtime {
         }();
 
         return cSharp;
+    }
+
+    KCSharp KonnaKernel_Runtime_getCSharp() {
+        return KCSharp::get();
     }
 
 }

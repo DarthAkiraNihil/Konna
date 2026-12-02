@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-
+#define _WCHAR_T_DEFINED
+#include <nethost.h>
 #include <vector>
 
 #include "KHostFxr.h"
 
-#include <nethost.h>
 #include <Konna/type/KonnaPrimitiveTypes.h>
 #include <Konna/util/KonnaNativeUtils.h>
 

@@ -15,6 +15,7 @@
  */
 
 #include <iostream>
+#include <Konna/runtime/KCSharp.h>
 #include <Konna/type/KonnaPrimitiveTypes.h>
 #include <Konna/util/KonnaCStringUtils.h>
 
@@ -26,13 +27,26 @@ namespace Konna {
             int run(const ku32 argc, char* argv[]) const {
                 switch (BaseArgsValidationStatus validationStatus = this->baseValidateArgs(argc, argv)) {
                     case BaseArgsValidationStatus::OkStartGame: {
-
+                        typedef int (CORECLR_DELEGATE_CALLTYPE *add_fn)(int a, int b);
+                        add_fn csharp_add = nullptr;
+                        Kernel::Runtime::KCSharp cs = Kernel::Runtime::KCSharp::get();
+                        std::cout << "RDCONF" << std::endl;
+                        bool ok = cs.load(L"Konnex.runtimeconfig.json");
+                        if (!ok) {
+                            std::cout << "FUCK" << std::endl;
+                            return 1;
+                        }
+                        std::cout << "LOAAF" << std::endl;
+                        cs.loadAssemblyAndFunction(L"Konna.Core.dll", L"Konna.Core.KSandbox, Konna.Core",
+                             L"Add", UNMANAGEDCALLERSONLY_METHOD, nullptr, (void**)&csharp_add);
+                        csharp_add(1, 2);
+                        cs.close();
                     }
                     case BaseArgsValidationStatus::OkStartPureEditor: {
 
                     }
                     case BaseArgsValidationStatus::OkStartGameEditor: {
-
+                        return 0;
                     }
                     case BaseArgsValidationStatus::ErrorNoGame: {
                         std::cout << "Konna fatal error: no game specified";

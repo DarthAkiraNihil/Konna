@@ -1,0 +1,74 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "konnax-base",
+      "displayName": "Konnax (LLVM) (base)",
+      "hidden": true,
+      "generator": "Ninja",
+      "vendor": {
+        "jetbrains.com/clion": {
+          "toolchain": "LLVM"
+        }
+      }
+    },
+    {
+      "name": "konnax-base-win",
+      "displayName": "Konnax (LLVM) (base, Windows)",
+      "inherits": "konnax-base",
+      "hidden": true,
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "${sourceDir}/../setup/llvm/bin/clang.exe",
+        "CMAKE_CXX_COMPILER": "${sourceDir}/../setup/llvm/bin/clang++.exe"
+      }
+    },
+    {
+      "name": "konnax-base-linux",
+      "displayName": "Konnax (LLVM) (base, Linux)",
+      "hidden": true,
+      "inherits": "konnax-base",
+      "generator": "Ninja",
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "clang-20",
+        "CMAKE_CXX_COMPILER": "clang++-20"
+      }
+    },
+    {
+      "name": "konnax-debug-win",
+      "displayName": "Konnax (LLVM, Windows, Debug)",
+      "inherits": "konnax-base-win",
+      "binaryDir": "${sourceDir}/build/win/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "konnax-release-win",
+      "displayName": "Konnax (LLVM, Windows, Release)",
+      "inherits": "konnax-base-win",
+      "binaryDir": "${sourceDir}/build/win/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "konnax-debug-linux",
+      "displayName": "Konnax (LLVM, Linux, Debug)",
+      "inherits": "konnax-base-linux",
+      "binaryDir": "${sourceDir}/build/linux/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "konnax-release-linux",
+      "displayName": "Konnax (LLVM, Linux, Release)",
+      "inherits": "konnax-base-linux",
+      "binaryDir": "${sourceDir}/build/linux/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ]
+}

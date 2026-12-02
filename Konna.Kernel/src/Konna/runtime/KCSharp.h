@@ -18,6 +18,7 @@
 #define KONNA_KERNEL_KCSHARP_H
 
 #include <coreclr_delegates.h>
+#include <Konna/KonnaExport.h>
 #include <Konna/type/KonnaPrimitiveTypes.h>
 
 namespace Konna::Kernel::Runtime {
@@ -26,7 +27,7 @@ namespace Konna::Kernel::Runtime {
 
         public:
 
-            using LoadFunction = bool(*)(const KString& configPath);
+            using LoadFunction = bool(*)(const char_t* configPath);
             using CloseFunction = void(*)();
 
             using LoadAssemblyAndFunctionFunction = ki32(*)(
@@ -38,17 +39,19 @@ namespace Konna::Kernel::Runtime {
                 void **delegate
             );
 
-            LoadFunction load = nullptr;
-            CloseFunction close = nullptr;
-            LoadAssemblyAndFunctionFunction loadAssemblyAndFunction = nullptr;
+            LoadFunction load;// = nullptr;
+            CloseFunction close;// = nullptr;
+            LoadAssemblyAndFunctionFunction loadAssemblyAndFunction;// = nullptr;
 
-            static KCSharp get();
+            KONNA_KERNEL_API static KCSharp get();
 
 
 
     };
 
-
+    extern "C" {
+        KCSharp KonnaKernel_Runtime_getCSharp();
+    }
 
 }
 
