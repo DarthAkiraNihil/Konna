@@ -22,13 +22,15 @@
 
 namespace Konna::Kernel::Runtime {
 
+    using KPlatformChar = char_t;
+
     struct KHostFxr final {
 
         using InitParameters = hostfxr_initialize_parameters;
         using Handle = hostfxr_handle;
         using DelegateType = hostfxr_delegate_type;
 
-        using InitFunction = ki32(HOSTFXR_CALLTYPE *)(const char_t* runtime_config_path, const InitParameters* parameters, Handle* ctxHandle);
+        using InitFunction = ki32(HOSTFXR_CALLTYPE *)(const KPlatformChar* runtime_config_path, const InitParameters* parameters, Handle* ctxHandle);
         using GetDelegateFunction = ki32(HOSTFXR_CALLTYPE *)(Handle ctxHandle, DelegateType delegateType, void** delegate);
         using CloseFunction = ki32(HOSTFXR_CALLTYPE *)(Handle ctxHandle);
 

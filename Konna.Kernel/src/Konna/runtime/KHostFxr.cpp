@@ -26,14 +26,16 @@
 namespace Konna::Kernel::Runtime {
 
     namespace {
+
+        constexpr ku32 KONNA_HOST_API_BUFFER_TO_SMALL = 0x80008098;
+
         KHostFxr createHostFxr() {
             KHostFxr hostFxr{};
 
             ksize pathBufferSize = 0;
             ku32 rc = get_hostfxr_path(nullptr, &pathBufferSize, nullptr);
 
-            // HostApiBufferTooSmall (0x80008098) is expected here when buffer is nullptr
-            if (rc != 0x80008098 || pathBufferSize == 0) {
+            if (rc != KONNA_HOST_API_BUFFER_TO_SMALL || pathBufferSize == 0) {
                 return hostFxr;
             };
 

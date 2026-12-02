@@ -14,75 +14,129 @@
  * limitations under the License.
  */
 
-#include <iostream>
+#include <Konna/runtime/KArgv.h>
 #include <Konna/runtime/KCSharp.h>
 #include <Konna/type/KonnaPrimitiveTypes.h>
 #include <Konna/util/KonnaCStringUtils.h>
+#include <iostream>
 
-namespace Konna {
+#include "KAppManifest.h"
 
-    class Konnax final {
+namespace Konna::Konnax {
 
-        public:
-            int run(const ku32 argc, char* argv[]) const {
-                switch (BaseArgsValidationStatus validationStatus = this->baseValidateArgs(argc, argv)) {
-                    case BaseArgsValidationStatus::OkStartGame: {
-                        typedef int (CORECLR_DELEGATE_CALLTYPE *add_fn)(int a, int b);
-                        add_fn csharp_add = nullptr;
-                        Kernel::Runtime::KCSharp cs = Kernel::Runtime::KCSharp::get();
-                        std::cout << "RDCONF" << std::endl;
-                        bool ok = cs.load(L"Konnex.runtimeconfig.json");
-                        if (!ok) {
-                            std::cout << "FUCK" << std::endl;
-                            return 1;
-                        }
-                        std::cout << "LOAAF" << std::endl;
-                        cs.loadAssemblyAndFunction(L"Konna.Core.dll", L"Konna.Core.KSandbox, Konna.Core",
-                             L"Add", UNMANAGEDCALLERSONLY_METHOD, nullptr, (void**)&csharp_add);
-                        csharp_add(1, 2);
-                        cs.close();
+    static auto toHostFxrStr(const char* arg) {
+        #ifdef WIN32
+            return std::filesystem::path(arg);
+        #else
+            struct View {
+                    const char* p;
+                    const char* c_str() const noexcept {
+                        return p;
                     }
-                    case BaseArgsValidationStatus::OkStartPureEditor: {
+            };
+            return View{arg};
+        #endif
+    }
 
+    #ifdef WIN32
+        constexpr const Kernel::Runtime::KPlatformChar* KONNAX_RUNTIME_CONFIG = L"Konnax.runtimeconfig.json";
+        constexpr const Kernel::Runtime::KPlatformChar* KONNAX_APP_MANIFEST = L"manifest.kmf";
+    #else
+        constexpr const Kernel::Runtime::KPlatformChar* KONNAX_RUNTIME_CONFIG = "Konnax.runtimeconfig.json";
+        constexpr const Kernel::Runtime::KPlatformChar* KONNAX_APP_MANIFEST = "manifest.kmf";
+    #endif
+
+    //using KGameEntrypoint = void(CORECLR_DELEGATE_CALLTYPE*)(Kernel::Runtime::KArgv args);
+    using KGameEntrypoint = void(CORECLR_DELEGATE_CALLTYPE*)(int, int);
+
+    namespace {
+        class Konnax final {
+
+            private:
+                enum class BaseArgsValidationStatus : ku8 {
+                    OkStartGame,
+                    OkStartPureEditor,
+                    OkStartGameEditor,
+                    ErrorNoGame,
+                };
+
+                BaseArgsValidationStatus baseValidateArgs(const ku32 argc, char* argv[]) const {
+                    if (argc == 1) {
+                        return BaseArgsValidationStatus::ErrorNoGame;
                     }
-                    case BaseArgsValidationStatus::OkStartGameEditor: {
-                        return 0;
+
+                    if (!CStringUtils::equals(argv[1], "editor")) {
+                        return BaseArgsValidationStatus::OkStartGame;
                     }
-                    case BaseArgsValidationStatus::ErrorNoGame: {
+
+                    return argc > 2 ? BaseArgsValidationStatus::OkStartGameEditor
+                                    : BaseArgsValidationStatus::OkStartPureEditor;
+                }
+
+            public:
+                int run(const ku32 argc, char* argv[]) const {
+                    const BaseArgsValidationStatus validationStatus = this->baseValidateArgs(argc, argv);
+                    if (validationStatus == BaseArgsValidationStatus::ErrorNoGame) {
                         std::cout << "Konna fatal error: no game specified";
                         return 1;
                     }
+
+                    const Kernel::Runtime::KCSharp cSharp = Kernel::Runtime::KCSharp::get();
+                    if (const bool configReadOk = cSharp.load(KONNAX_RUNTIME_CONFIG); !configReadOk) {
+                        std::cout << "Konna fatal error: could not load runtime config" << std::endl;
+                        return 2;
+                    }
+
+                    switch (validationStatus) {
+                        case BaseArgsValidationStatus::OkStartGame: {
+                            const KResult<KAppManifest> manifestResult = KAppManifest::load(KONNAX_APP_MANIFEST);
+                            if (!manifestResult.ok) {
+                                std::cout << "Konna fatal error: malformed app manifest" << std::endl;
+                                return 3;
+                            }
+
+                            const KAppManifest manifest = manifestResult.value;
+                            KGameEntrypoint entrypoint = nullptr;
+
+                            const bool entrypointGetFail = cSharp.loadAssemblyAndGetFunctionPointer(
+                                toHostFxrStr(argv[1]).c_str(),
+                                manifest.appClass.c_str(),
+                                manifest.entrypoint.c_str(),
+                                UNMANAGEDCALLERSONLY_METHOD,
+                                nullptr,
+                                reinterpret_cast<void**>(&entrypoint)
+                            );
+
+                            if (entrypointGetFail) {
+                                std::cout << "Konna fatal error: could not load entrypoint" << std::endl;
+                                cSharp.close();
+                                return 4;
+                            }
+
+                            const Kernel::Runtime::KArgv packedArgv = {argc, argv};
+                            //entrypoint(packedArgv);
+                            entrypoint(1, 2);
+                            cSharp.close();
+                            return 0;
+                        }
+                        case BaseArgsValidationStatus::OkStartPureEditor:
+                        case BaseArgsValidationStatus::OkStartGameEditor: {
+                            std::cout << "Not implemented yet";
+                            return 0;
+                        }
+                        default: {
+                            // yeah, it's empty because what should I put here?
+                        }
+                    }
+
+                    std::cout << "How the hell have you got here?" << std::endl;
+                    return 0xDEADBEEF;
                 }
-
-                return 0;
-            }
-        private:
-            enum class BaseArgsValidationStatus: ku8 {
-                OkStartGame,
-                OkStartPureEditor,
-                OkStartGameEditor,
-                ErrorNoGame,
-            };
-
-            BaseArgsValidationStatus baseValidateArgs(const ku32 argc, char* argv[]) const {
-                if (argc == 1) {
-                    return BaseArgsValidationStatus::ErrorNoGame;
-                }
-
-                if (!CStringUtils::equals(argv[1], "editor")) {
-                    return BaseArgsValidationStatus::OkStartGame;
-                }
-
-                return argc > 2
-                    ? BaseArgsValidationStatus::OkStartGameEditor
-                    : BaseArgsValidationStatus::OkStartPureEditor;
-            }
-
-    };
-
-}
+        };
+    } // namespace
+} // namespace Konna::Konnax
 
 int main(const int argc, char* argv[]) {
-    Konna::Konnax player{};
+    constexpr Konna::Konnax::Konnax player{};
     return player.run(static_cast<Konna::ku32>(argc), argv);
 }

@@ -29,7 +29,7 @@ namespace Konna::Kernel::Runtime {
             private:
                 KHostFxr::Handle hostFxrCtx;
                 KHostFxr hostFxr;
-                KCSharp::LoadAssemblyAndFunctionFunction loadAssemblyAndFunction;
+                KCSharp::LoadAssemblyAndGetFunctionPointerFunction loadAssemblyAndFunction;
 
             public:
                 explicit KCSharpInternal(const KHostFxr& hostFxr) {
@@ -38,7 +38,7 @@ namespace Konna::Kernel::Runtime {
                     this->hostFxr = hostFxr;
                 }
 
-                bool load(const char_t* configPath) {
+                bool load(const KPlatformChar* configPath) {
                     ki32 result;
                     #ifdef _WIN32
                         //const KWideString wideConfigPath(configPath.begin(), configPath.end());
@@ -66,10 +66,10 @@ namespace Konna::Kernel::Runtime {
                 }
 
                 ki32 loadAssemblyAndGetFunction(
-                    const char_t *assemblyPath,
-                    const char_t *typeName,
-                    const char_t *methodName,
-                    const char_t *delegateTypeName,
+                    const KPlatformChar *assemblyPath,
+                    const KPlatformChar *typeName,
+                    const KPlatformChar *methodName,
+                    const KPlatformChar *delegateTypeName,
                     void *reserved,
                     void **delegate
                 ) {
@@ -79,7 +79,7 @@ namespace Konna::Kernel::Runtime {
                             wideAssemblyPath.c_str(),
                             typeName,
                             methodName,
-                            UNMANAGEDCALLERSONLY_METHOD,
+                            delegateTypeName,
                             reserved,
                             delegate
                         );
@@ -102,17 +102,17 @@ namespace Konna::Kernel::Runtime {
         static KCSharp cSharp = []() {
             KCSharp cs;
 
-            cs.load = [](const char_t* configPath) {
+            cs.load = [](const KPlatformChar* configPath) {
                 return cSharpInternal.load(configPath);
             };
             cs.close = []() {
                 cSharpInternal.close();
             };
-            cs.loadAssemblyAndFunction = [](
-                const char_t *assemblyPath,
-                const char_t *typeName,
-                const char_t *methodName,
-                const char_t *delegateTypeName,
+            cs.loadAssemblyAndGetFunctionPointer = [](
+                const KPlatformChar *assemblyPath,
+                const KPlatformChar *typeName,
+                const KPlatformChar *methodName,
+                const KPlatformChar *delegateTypeName,
                 void *reserved,
                 void **delegate
             ) {
@@ -123,10 +123,6 @@ namespace Konna::Kernel::Runtime {
         }();
 
         return cSharp;
-    }
-
-    KCSharp KonnaKernel_Runtime_getCSharp() {
-        return KCSharp::get();
     }
 
 }

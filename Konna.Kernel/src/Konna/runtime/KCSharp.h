@@ -21,37 +21,33 @@
 #include <Konna/KonnaExport.h>
 #include <Konna/type/KonnaPrimitiveTypes.h>
 
+#include "KHostFxr.h"
+
 namespace Konna::Kernel::Runtime {
 
     struct KCSharp final {
 
         public:
 
-            using LoadFunction = bool(*)(const char_t* configPath);
+            using LoadFunction = bool(*)(const KPlatformChar* configPath);
             using CloseFunction = void(*)();
 
-            using LoadAssemblyAndFunctionFunction = ki32(*)(
-                const char_t *assemblyPath,
-                const char_t *typeName,
-                const char_t *methodMethodName,
-                const char_t *delegateTypeName,
+            using LoadAssemblyAndGetFunctionPointerFunction = ki32(*)(
+                const KPlatformChar *assemblyPath,
+                const KPlatformChar *typeName,
+                const KPlatformChar *methodName,
+                const KPlatformChar *delegateTypeName,
                 void *reserved,
                 void **delegate
             );
 
-            LoadFunction load;// = nullptr;
-            CloseFunction close;// = nullptr;
-            LoadAssemblyAndFunctionFunction loadAssemblyAndFunction;// = nullptr;
+            LoadFunction load = nullptr;
+            CloseFunction close = nullptr;
+            LoadAssemblyAndGetFunctionPointerFunction loadAssemblyAndGetFunctionPointer = nullptr;
 
             KONNA_KERNEL_API static KCSharp get();
 
-
-
     };
-
-    extern "C" {
-        KCSharp KonnaKernel_Runtime_getCSharp();
-    }
 
 }
 
