@@ -43,23 +43,5 @@ target_include_directories(Tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
 target_compile_definitions(Tests PRIVATE KONNA_KERNEL_EXPORTS)
 target_link_libraries(Tests PRIVATE -Wl,-Bdynamic Konna.Kernel.static -Wl,-Bstatic Catch2::Catch2WithMain)
 
-#if(WIN32)
-#    # Ensure we use standard dynamic runtime libraries
-#    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreadedDLL")
-#endif()
-
 target_compile_options(Tests PRIVATE -fprofile-instr-generate -fcoverage-mapping -O0 -g -static)
 target_link_options(Tests PRIVATE -fprofile-instr-generate -fcoverage-mapping -static)
-
-#add_executable(
-#    Konnex
-#    src/Konnex/Konnex.cpp
-#    ${KONNEX_SOURCES}
-#)
-#
-#target_include_directories(Konnex PRIVATE "${DOTNET_NETHOST_INCLUDE}")
-#target_include_directories(Konnex PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/extern/rpmalloc/rpmalloc")
-#target_include_directories(Konnex PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
-#
-#target_link_libraries(Konnex PRIVATE Konna.Kernel.shared)
-#target_link_options(Konnex PRIVATE -static-libgcc -static-libstdc++)
