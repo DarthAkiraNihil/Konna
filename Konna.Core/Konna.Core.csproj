@@ -15,6 +15,10 @@
       <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     </PropertyGroup>
 
+    <ItemGroup>
+      <Folder Include="Data\" />
+    </ItemGroup>
+
     <Target Name="CopyKernel" BeforeTargets="BeforeBuild">
         <ItemGroup>
             <NativeLibs Include="..\Konna.Kernel\build\win\release\*.dll"

@@ -14,30 +14,10 @@
  * limitations under the License.
  */
 
-namespace Konna.Core.Runtime;
+namespace Konna.Core.Runtime.Engine;
 
-public struct KArgumentInformation {
+public struct KAppManifest {
 
-    public string ShortKey { get; }
-    public string LongKey { get; }
-    public Type Type { get; }
-    public bool QualifiedWithK { get; }
-    public string? DefaultValue { get; }
-
-    public KArgumentInformation(
-        string shortKey,
-        string longKey,
-        Type type,
-        bool qualifiedWithK = false,
-        string? defaultValue = null
-    ) {
-        
-        this.ShortKey = shortKey;
-        this.LongKey = longKey;
-        this.Type = type;
-        this.QualifiedWithK = qualifiedWithK;
-        this.DefaultValue = defaultValue;
-
-    }
+    public string AppClassName { get; }
 
 }

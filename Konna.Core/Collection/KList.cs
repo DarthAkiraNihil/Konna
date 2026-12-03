@@ -1,5 +1,5 @@
 ﻿/*
-* Copyright 2025-present the original author or authors.
+ * Copyright 2025-present the original author or authors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,16 +14,12 @@
  * limitations under the License.
  */
 
-namespace Konna.Core.Runtime;
+namespace Konna.Core.Collection;
 
-internal struct KArgv {
+public interface KList<T>: KCollection<T> {
 
-    public uint Argc { get; }
-    public nint Argv { get; }
-    
-    public KArgv(uint argc, nint argv) {
-        this.Argc = argc;
-        this.Argv = argv;
-    }
+    T this[int idx] { get; }
+    bool Contains(T obj);
+    int IndexOf(T obj);
     
 }

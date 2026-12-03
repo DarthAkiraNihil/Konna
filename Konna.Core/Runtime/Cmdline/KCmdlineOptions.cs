@@ -16,7 +16,7 @@
 
 using Konna.Core.Collection;
 
-namespace Konna.Core.Runtime;
+namespace Konna.Core.Runtime.Cmdline;
 
 public readonly struct KCmdlineOptions {
 

@@ -17,6 +17,7 @@
 using System.Runtime.InteropServices;
 
 using Konna.Core.Runtime;
+using Konna.Core.Runtime.Cmdline;
 
 namespace Konna.Core;
 
@@ -55,5 +56,7 @@ public static class Konna {
 
         return 0;
     }
+    
+    private static KApp GetApp
 
 }

@@ -22,4 +22,8 @@ public static class KCollections {
         return new KMutableMap<TK, TV>.KRealMutableMap();
     }
 
+    public static KMutableList<T> NewMutableList<T>() {
+        return new KMutableList<T>.KRealMutableList();
+    }
+
 }

@@ -17,7 +17,7 @@
 using Konna.Core.Collection;
 using Konna.Core.Runtime.Except;
 
-namespace Konna.Core.Runtime;
+namespace Konna.Core.Runtime.Cmdline;
 
 public sealed class KArgumentParser {
     
@@ -31,7 +31,7 @@ public sealed class KArgumentParser {
         this._converters = KCollections.NewMutableMap<Type, KArgumentConverter>();
     }
 
-    internal KCmdlineOptions Parse(string[] args, IList<KArgumentInformation> argsInfo) {
+    internal KCmdlineOptions Parse(string[] args, KList<KArgumentInformation> argsInfo) {
         KMutableMap<string, object> options = KCollections.NewMutableMap<string, object>();
 
         foreach (var argInfo in argsInfo) {
