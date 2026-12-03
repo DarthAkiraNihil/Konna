@@ -20,34 +20,21 @@
 #include <Konna/util/KonnaCStringUtils.h>
 #include <iostream>
 
-#include "KAppManifest.h"
-
 namespace Konna::Konnax {
-
-    static auto toHostFxrStr(const char* arg) {
-        #ifdef WIN32
-            return std::filesystem::path(arg);
-        #else
-            struct View {
-                    const char* p;
-                    const char* c_str() const noexcept {
-                        return p;
-                    }
-            };
-            return View{arg};
-        #endif
-    }
 
     #ifdef WIN32
         constexpr const Kernel::Runtime::KPlatformChar* KONNAX_RUNTIME_CONFIG = L"Konnax.runtimeconfig.json";
-        constexpr const Kernel::Runtime::KPlatformChar* KONNAX_APP_MANIFEST = L"manifest.kmf";
+        constexpr const Kernel::Runtime::KPlatformChar* KONNAX_KONNA_CORE_ASSEMBLY = L"Konna.Core.dll";
+        constexpr const Kernel::Runtime::KPlatformChar* KONNAX_KONNA_CORE_BOOTSTRAP_TYPE = L"Konna.Core.KBootstrap, Konna.Core";
+        constexpr const Kernel::Runtime::KPlatformChar* KONNAX_KONNA_CORE_GAME_ENTRYPOINT = L"Launch";
     #else
         constexpr const Kernel::Runtime::KPlatformChar* KONNAX_RUNTIME_CONFIG = "Konnax.runtimeconfig.json";
-        constexpr const Kernel::Runtime::KPlatformChar* KONNAX_APP_MANIFEST = "manifest.kmf";
+        constexpr const Kernel::Runtime::KPlatformChar* KONNAX_KONNA_CORE_ASSEMBLY = "Konna.Core.dll";
+        constexpr const Kernel::Runtime::KPlatformChar* KONNAX_KONNA_CORE_BOOTSTRAP_TYPE = "Konna.Core.KBootstrap, Konna.Core";
+        constexpr const Kernel::Runtime::KPlatformChar* KONNAX_KONNA_CORE_GAME_ENTRYPOINT = "Launch";
     #endif
 
-    //using KGameEntrypoint = void(CORECLR_DELEGATE_CALLTYPE*)(Kernel::Runtime::KArgv args);
-    using KGameEntrypoint = void(CORECLR_DELEGATE_CALLTYPE*)(int, int);
+    using KGameEntrypoint = ki32(CORECLR_DELEGATE_CALLTYPE*)(const Kernel::Runtime::KArgv* args, ksize argsSize);
 
     namespace {
         class Konnax final {
@@ -60,7 +47,7 @@ namespace Konna::Konnax {
                     ErrorNoGame,
                 };
 
-                BaseArgsValidationStatus baseValidateArgs(const ku32 argc, char* argv[]) const {
+                static BaseArgsValidationStatus baseValidateArgs(const ku32 argc, char* argv[]) {
                     if (argc == 1) {
                         return BaseArgsValidationStatus::ErrorNoGame;
                     }
@@ -74,8 +61,8 @@ namespace Konna::Konnax {
                 }
 
             public:
-                int run(const ku32 argc, char* argv[]) const {
-                    const BaseArgsValidationStatus validationStatus = this->baseValidateArgs(argc, argv);
+                static int run(const ku32 argc, char* argv[]) {
+                    const BaseArgsValidationStatus validationStatus = Konnax::baseValidateArgs(argc, argv);
                     if (validationStatus == BaseArgsValidationStatus::ErrorNoGame) {
                         std::cout << "Konna fatal error: no game specified";
                         return 1;
@@ -89,19 +76,12 @@ namespace Konna::Konnax {
 
                     switch (validationStatus) {
                         case BaseArgsValidationStatus::OkStartGame: {
-                            const KResult<KAppManifest> manifestResult = KAppManifest::load(KONNAX_APP_MANIFEST);
-                            if (!manifestResult.ok) {
-                                std::cout << "Konna fatal error: malformed app manifest" << std::endl;
-                                return 3;
-                            }
-
-                            const KAppManifest manifest = manifestResult.value;
                             KGameEntrypoint entrypoint = nullptr;
 
                             const bool entrypointGetFail = cSharp.loadAssemblyAndGetFunctionPointer(
-                                toHostFxrStr(argv[1]).c_str(),
-                                manifest.appClass.c_str(),
-                                manifest.entrypoint.c_str(),
+                                KONNAX_KONNA_CORE_ASSEMBLY,
+                                KONNAX_KONNA_CORE_BOOTSTRAP_TYPE,
+                                KONNAX_KONNA_CORE_GAME_ENTRYPOINT,
                                 UNMANAGEDCALLERSONLY_METHOD,
                                 nullptr,
                                 reinterpret_cast<void**>(&entrypoint)
@@ -114,10 +94,10 @@ namespace Konna::Konnax {
                             }
 
                             const Kernel::Runtime::KArgv packedArgv = {argc, argv};
-                            //entrypoint(packedArgv);
-                            entrypoint(1, 2);
+                            const ki32 statusCode = entrypoint(&packedArgv, sizeof(Kernel::Runtime::KArgv));
                             cSharp.close();
-                            return 0;
+
+                            return statusCode;
                         }
                         case BaseArgsValidationStatus::OkStartPureEditor:
                         case BaseArgsValidationStatus::OkStartGameEditor: {
@@ -137,6 +117,5 @@ namespace Konna::Konnax {
 } // namespace Konna::Konnax
 
 int main(const int argc, char* argv[]) {
-    constexpr Konna::Konnax::Konnax player{};
-    return player.run(static_cast<Konna::ku32>(argc), argv);
+    return Konna::Konnax::Konnax::run(argc, argv);
 }
