@@ -4,7 +4,11 @@ using Konna.Core.Runtime;
 
 namespace Konna.Core;
 
-public static class KBootstrap {
+// ReSharper disable once InconsistentNaming
+public static class Konna {
+    
+    // ReSharper disable once MemberCanBePrivate.Global
+    public static readonly KVersion VERSION = new KVersion(0, 7, postfix: "dev");
 
     [UnmanagedCallersOnly]
     public static int Launch(nint nativeArgvPtr, nuint nativeArgvSize) {
@@ -27,9 +31,10 @@ public static class KBootstrap {
             ) ?? string.Empty;
         }
         
-        Console.WriteLine($"Received {managedArgs.Length} arguments:");
+        Console.WriteLine($"Welcome to Konna {Konna.VERSION}");
+        Console.Write($"Received arguments: ");
         foreach (var arg in managedArgs) {
-            Console.WriteLine($" - {arg}");
+            Console.Write($"{arg}; ");
         }
 
         return 0;

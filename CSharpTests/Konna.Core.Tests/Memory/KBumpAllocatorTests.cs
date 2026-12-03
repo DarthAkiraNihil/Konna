@@ -2,7 +2,7 @@
 
 namespace Konna.Core.Tests.Memory;
 
-using Konna.Core.Memory;
+using global::Konna.Core.Memory;
 
 public class KBumpAllocatorTests: IDisposable, IClassFixture<KBumpAllocatorFixture> {
     

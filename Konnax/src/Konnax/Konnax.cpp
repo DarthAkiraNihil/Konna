@@ -25,12 +25,12 @@ namespace Konna::Konnax {
     #ifdef WIN32
         constexpr const Kernel::Runtime::KPlatformChar* KONNAX_RUNTIME_CONFIG = L"Konnax.runtimeconfig.json";
         constexpr const Kernel::Runtime::KPlatformChar* KONNAX_KONNA_CORE_ASSEMBLY = L"Konna.Core.dll";
-        constexpr const Kernel::Runtime::KPlatformChar* KONNAX_KONNA_CORE_BOOTSTRAP_TYPE = L"Konna.Core.KBootstrap, Konna.Core";
+        constexpr const Kernel::Runtime::KPlatformChar* KONNAX_KONNA_CORE_BOOTSTRAP_TYPE = L"Konna.Core.Konna, Konna.Core";
         constexpr const Kernel::Runtime::KPlatformChar* KONNAX_KONNA_CORE_GAME_ENTRYPOINT = L"Launch";
     #else
         constexpr const Kernel::Runtime::KPlatformChar* KONNAX_RUNTIME_CONFIG = "Konnax.runtimeconfig.json";
         constexpr const Kernel::Runtime::KPlatformChar* KONNAX_KONNA_CORE_ASSEMBLY = "Konna.Core.dll";
-        constexpr const Kernel::Runtime::KPlatformChar* KONNAX_KONNA_CORE_BOOTSTRAP_TYPE = "Konna.Core.KBootstrap, Konna.Core";
+        constexpr const Kernel::Runtime::KPlatformChar* KONNAX_KONNA_CORE_BOOTSTRAP_TYPE = "Konna.Core.Konna, Konna.Core";
         constexpr const Kernel::Runtime::KPlatformChar* KONNAX_KONNA_CORE_GAME_ENTRYPOINT = "Launch";
     #endif
 
