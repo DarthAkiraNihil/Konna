@@ -25,6 +25,8 @@ public interface KCollection<out T>: IEnumerable<T> {
     public static KCollection<T> Wrap(ICollection<T> collection) {
         return new KCollectionWrapper<T>(collection);
     }
+    
+    public static readonly KCollection<T> EMPTY = new KEmptyCollection<T>();
 
 }
 
@@ -55,5 +57,20 @@ internal sealed class KCollectionWrapper<T>: KCollection<T> {
     IEnumerator IEnumerable.GetEnumerator() {
         return this.GetEnumerator();
     }
+
+}
+
+file sealed class KEmptyCollection<T>: KCollection<T> {
+
+    private readonly IEnumerator<T> _enumerator = Enumerable.Empty<T>().GetEnumerator();
+
+    IEnumerator IEnumerable.GetEnumerator() {
+        return this.GetEnumerator();
+    }
+    public IEnumerator<T> GetEnumerator() {
+        return this._enumerator;
+    }
+
+    public int Count => 0;
 
 }
