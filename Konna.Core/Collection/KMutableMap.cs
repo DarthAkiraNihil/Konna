@@ -18,14 +18,15 @@ using System.Collections;
 
 namespace Konna.Core.Collection;
 
-public interface KMutableMap<TK, TV>: KMutableCollection<KKeyValuePair<TK, TV>>, KMap<TK, TV> where TK: notnull {
-    
+public interface KMutableMap<TK, TV>: KMutableCollection<KKeyValuePair<TK, TV>>, KMap<TK, TV> where TK : notnull {
+
     new TV this[TK key] { get; set; }
+    public void Remove(TK key);
 
     internal class KRealMutableMap: KMutableMap<TK, TV> {
-        
+
         private readonly IDictionary<TK, TV> _map;
-        
+
         public KRealMutableMap() {
             this._map = new Dictionary<TK, TV>();
         }
@@ -54,6 +55,10 @@ public interface KMutableMap<TK, TV>: KMutableCollection<KKeyValuePair<TK, TV>>,
 
         public bool ContainsKey(TK key) {
             return this._map.ContainsKey(key);
+        }
+
+        public void Remove(TK key) {
+            this._map.Remove(key);
         }
 
     }
