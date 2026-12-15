@@ -1,66 +1,92 @@
 # Contributing to Konna
 
-TODO: fix for C# and C++
+This project is simply a hobby for me, so I don't actually expect other
+developers to contribute to this project. However, I think that it would
+be nice to have guidelines for the future.
 
-## No AI is allowed!
+## NO AI is allowed
 
-* PRs written, even partially, with AI will be rejected if its author will not intend
-  to remove AI-generated code. Else the PR may remain until editing is completed.
-* AI-generated documentation is discouraged
-* AI-assisted code review is discouraged, _but_ it may be used if it provides actually useful advice. In that case better
-  perform the review locally and then attach its results to a PR
-* _You can use AI to ask questions during development, but there must be not AI-generated code in the project_ Game engine
-  is not a place where you can ball around and sacrifice stability for development speed.
-* All PRs, containing `AGENTS.md` will be rejected without investigation
+- A game engine is not the place where you can ball around and do whatever you want.
+  Consider that AI is limited in its context sight, so it can just make a changes
+  that will break something another in the codebase. It may lead to a crash,
+  which is not fun for a player, right?
+- PRs written in any way with AI will be rejected if its author will not intend
+  ti remove AI-generated code. Else the PR may remain until editing is completed.
+- AI-generated documentation is discouraged and should be avoided.
+- AI-assisted code review is discouraged and should be avoided. However, it may
+  be used locally during development, but you _must_ understand what it provided
+  to you.
+- _You can use AI to ask questions during development, but there must be not
+  AI-generated code in the project_.
+- PRs, containing AGENTS.md, CLAUDE.md or the like files will be rejected without
+  investigation.
+- All contributions made by Claude, Copilot or the like users will be rejected
+  without investigation.
 
-## Community standards
+## These "community standard" files
 
-* Standard files of the repo are [readme](README.md), [contributing guide](CONTRIBUTING.md) and [codestyle guide](CODESTYLE.md)
-* If you think that standard files of the repo need to be rewritten or clarified,
-then the help will be highly appreciated
-* It is important to notice that such changes must be explained in a PR comments as the project owner
-does not have enough experience in maintaining public projects
-
-## Pull requests
-
-* All code that is about to be merged must be written according to the codestyle
-  (see [CODESTYLE.md](CODESTYLE.md) for more information). Same for commit messages
-* Pull request title should match: ```[#<issue>] <keyword>: <PR summary>```. It is allowed to address multiple
-  issues, so then need to be separated with a comma.
-* Pull request title example: ```[#4] Feat: add somethhing feature```
-* Keyword is taken from the [codestyle guide](CODESTYLE.md) and should be started with a capital letter.
-* Pull request description should describe all the work you have done as it will be included in the changelog.
-  That means you need to include sec, feat, fix and ref commits to the description. However, 
-  other commit types are highly appreciated to be in the description.
-  Also, don't include issue number in the PR description because it is already in the title.
-* If a PR fails checks, it won't be merged until all issues are fixed.
-* A PR have to be reviewed and approved by the project owner himself
-* After merging, the branch from that changes were taken should be deleted.
-* If there is a comment in a review that asks about how it works, when answering make explanation simple yet full enough
+- Standard files of the repo are:
+  - [README.md](./README.md)
+  - [Contributing guide](CONTRIBUTING.md)
+  - [Codestyle guide](CODESTYLE.md)
+- If you think that the standard files should be rewritten, clarified
+  or sort of getting an upgrade, then it will be highly appreciated.
+- Since the project owner is not experienced enough in maintaining
+  open source projects, all changes must be explained in PR comments
 
 ## Feature requests
 
-* You want to offer a feature that would be nice in Konna,
-you need to contact the project owner first. Of course, you are not forced to do it,
-but it may save a lot of time on the PR discussion
-* All features should fit project core principles and roadmap
-* In case if the feature is not in the roadmap, then it should be discussed
-* 
+- If you want to offer a feature that would be nice for Konna to have,
+  you need to contact [the project owner](https://github.com/DarthAkiraNihil)
+  first. However, it is not required, but preferred for us all just
+  to save time in PR discussions.
+- All features _must_ fit the project philosophy. It is also preferred to fit
+  the roadmap too.
+- If a feature is not in the roadmap, then it should be discussed.
+
+## Pull requests
+
+- All code in PRs must fit the codestyle. Same for commit messages
+- Title of a PR should match the template: `[#<issue>] <keyword>: <summary>`.
+  It is allowed to address multiple issues, so they need
+  to be separated with a comma.
+  - Example: `[#4] Feat: add a feature`
+
+  - Keyword is taken from the codestyle guide and starts with _a capital letter_
+- PR description should describe (of course) all the work you have done
+  and it will be included in the changelog (uhm, where is it?)
+  - This means you need to include `sec`, `feat`, `fix` and `ref` commits
+    ti the description
+  - Other commit types are allowed, if you think it is important
+  - Do not include issue number(s) to the description
+- No PR that fails all checks will be merged!
+- A PR have to be reviewed and approved by the project owner himself
+  - It is connected with the fact that Konna is also _my passion project_.
+    Some features are something I want to see in it. Maybe I should
+    not open source it, but why not?
+  - To be more specific, each change must follow the philosophy, and
+    so far there is only me that understand it at its fullness
+- Merged branch should be deleted
+- If there is a comment in a review that asks about explaining something,
+  when answering keep explanations simple yet full enough.
+
 ## Documentation
 
-* All added code must be documented with Javadoc comments, with some exceptions
-* Javadocs may not be written for:
-  * zero-arg constructors
-  * exception constructors, that are derived from `RuntimeException` class
-  * private fields and methods
-  * internal classes
-  * test classes
-* Always specify author and version (upcoming) for new classes. You don't need to specify version for methods that
-  have been added in the same version as of their class.
+- All code must be documented
+  - C++ uses doxygen style of documentation comments
+  - C# uses standard C# style of documentation comments (as described in MSDN)
+  - There are some exceptions of where documentation may not be written:
+    - zero-arg constructors
+    - exception constructors, that are derived from the base class
+      (`KException` in C# code)
+    - private fields and methods
+    - internal utility classes
+      - an utility class is a class that only acts as a support for
+        another class and does not invoke Konna.Kernel (for C# code)
+      - genuinely, this is so subjective that should be discussed
+    - test classes
 
 ## Testing
 
-* All written code should be covered at least in the way overall project coverage
-is equal or greater than 90%.
-* All test classes have to extend in any way [KStandardTestClass](testing/src/main/java/io/github/darthakiranihil/konna/test/KStandardTestClass.java)
-* Tests don't need to be documented
+- All written code should be covered at least in the way overall project coverage
+  is equal or greater than 90%.
