@@ -12,7 +12,7 @@ instead of Java.
 
 ## Feature list
 
-- There is no features😭
+- There are no features😭
 
 The project roadmap can be seen [in this file](ROADMAP.md)
 
@@ -63,7 +63,7 @@ not with direct method calls.
 
 ## Project structure
 
-```
+```text
 Konna/
 ├── Konna.Kernel/ // Konna Kernel (C++ part of the Core)
 ├── Konna.core/ // Konna Core (C# part of the Core that wraps Konna.Kernel)
@@ -152,4 +152,4 @@ When I do this, I will write a guide here.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for more information
+See [contributing guide](.\docs\CONTRIBUTING.md) for more information
