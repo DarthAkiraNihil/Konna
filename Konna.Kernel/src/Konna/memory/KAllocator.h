@@ -37,13 +37,12 @@ namespace Konna::Kernel::Memory {
      * Standard memory allocator that does not have any specific functions. Just allocates memory
      * segments, objects and frees them.
      *
-     * @version 0.7.0
+     * @version 0.1.0
      * @author Darth Akira Nihil
      */
     class KAllocator {
 
         public:
-
             /**
              * Allocates a continuous, non-initialized memory segment object
              * @param size Size of allocated segment in bytes
@@ -51,10 +50,7 @@ namespace Konna::Kernel::Memory {
              */
             static KMemorySegment allocate(const ksize& size) noexcept {
                 void* ptr = KAllocator::allocateFast(size);
-                return {
-                    .start = ptr,
-                    .end = MemUtils::ptradd(ptr, size)
-                };
+                return {.start = ptr, .end = MemUtils::ptradd(ptr, size)};
             }
 
             /**
@@ -66,10 +62,7 @@ namespace Konna::Kernel::Memory {
              */
             static KMemorySegment allocate(const ksize& size, const ksize& alignment) noexcept {
                 void* ptr = KAllocator::allocateFast(size, alignment);
-                return {
-                    .start = ptr,
-                    .end = MemUtils::ptradd(ptr, size)
-                };
+                return {.start = ptr, .end = MemUtils::ptradd(ptr, size)};
             }
 
             /**
@@ -79,11 +72,8 @@ namespace Konna::Kernel::Memory {
              * @return Allocated memory segment object
              */
             static KMemorySegment allocateAligned(const ksize& size) noexcept {
-                void *ptr = KAllocator::allocateAlignedFast(size);
-                return {
-                    .start = ptr,
-                    .end = MemUtils::ptradd(ptr, size)
-                };
+                void* ptr = KAllocator::allocateAlignedFast(size);
+                return {.start = ptr, .end = MemUtils::ptradd(ptr, size)};
             }
 
             /**
@@ -155,28 +145,27 @@ namespace Konna::Kernel::Memory {
 
     extern "C" {
 
-        /**
-         * Allocates a continuous, non-initialized memory segment object, whose start address
-         * is aligned to the corresponding alignment.
-         * @param size Size of allocated segment in bytes
-         * @param alignment Segment alignment
-         * @return Allocated and aligned memory segment object
-         */
-        KONNA_KERNEL_API KMemorySegment KonnaKernel_Memory_allocate(ksize size, ksize alignment) noexcept;
-        /**
-         * Allocates a continuous, non-initialized memory segment object using
-         * default alignment, specified by @link KONNA_DEFAULT_ALIGN \endlink
-         * @param size Size of allocated segment in bytes
-         * @return Allocated memory segment object
-         */
-        KONNA_KERNEL_API KMemorySegment KonnaKernel_Memory_allocateAligned(ksize size) noexcept;
-        /**
-         * Frees previously allocated memory segment. Does not have any checks for invalid
-         * or null address.
-         * @param segment Memory segment to delete
-         */
-        KONNA_KERNEL_API void KonnaKernel_Memory_free(const KMemorySegment& segment) noexcept;
-
+    /**
+     * Allocates a continuous, non-initialized memory segment object, whose start address
+     * is aligned to the corresponding alignment.
+     * @param size Size of allocated segment in bytes
+     * @param alignment Segment alignment
+     * @return Allocated and aligned memory segment object
+     */
+    KONNA_KERNEL_API KMemorySegment KonnaKernel_Memory_allocate(ksize size, ksize alignment) noexcept;
+    /**
+     * Allocates a continuous, non-initialized memory segment object using
+     * default alignment, specified by @link KONNA_DEFAULT_ALIGN \endlink
+     * @param size Size of allocated segment in bytes
+     * @return Allocated memory segment object
+     */
+    KONNA_KERNEL_API KMemorySegment KonnaKernel_Memory_allocateAligned(ksize size) noexcept;
+    /**
+     * Frees previously allocated memory segment. Does not have any checks for invalid
+     * or null address.
+     * @param segment Memory segment to delete
+     */
+    KONNA_KERNEL_API void KonnaKernel_Memory_free(const KMemorySegment& segment) noexcept;
     }
 
 } // namespace Konna::Kernel::Memory
