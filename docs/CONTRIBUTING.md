@@ -28,7 +28,7 @@ be nice to have guidelines for the future.
 - Standard files of the repo are:
   - [README.md](../README.md)
   - [Contributing guide](.\CONTRIBUTING.md)
-  - [Codestyle guide](/CODESTYLE.md)
+  - [Codestyle guide](.\CODESTYLE.md)
 - If you think that the standard files should be rewritten, clarified
   or sort of getting an upgrade, then it will be highly appreciated.
 - Since the project owner is not experienced enough in maintaining

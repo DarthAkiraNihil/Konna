@@ -148,7 +148,7 @@ When I do this, I will write a guide here.
 
 ## Project status
 
-![Repobeats analytics](https://repobeats.axiom.co/api/embed/e94e0d2b3510ebb7c4ce253f4a245d58039e9519.svg "Repobeats analytics image")
+![Alt](https://repobeats.axiom.co/api/embed/904de31ce42338f1392390f121b6c26030181a60.svg "Repobeats analytics image")
 
 ## Contributing
 
