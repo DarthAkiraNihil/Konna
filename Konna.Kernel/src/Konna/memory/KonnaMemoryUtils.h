@@ -18,15 +18,13 @@ namespace Konna::Kernel::Memory::MemUtils {
      * @param offset Offset of the address
      * @return New address with offset
      *
-     * @version 0.7.0
+     * @version 0.1.0
      * @author Darth Akira Nihil
      */
     inline void* ptradd(const void* ptr, const ksize offset) noexcept {
         return (void*) ((reinterpret_cast<ksize>(ptr) + offset)); // NOLINT
     }
 
-}
+} // namespace Konna::Kernel::Memory::MemUtils
 
-
-
-#endif //KONNA_KERNEL_KONNAMEMORYUTILS_H
+#endif // KONNA_KERNEL_KONNAMEMORYUTILS_H
